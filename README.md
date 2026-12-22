@@ -72,8 +72,4 @@ The original text is kept in the column `raw_text`.
 | Objects | `yolov8n.pt` | Ultralytics |
 | Speech | Whisper `base`, language `ar` | OpenAI Whisper |
 
-## Notes
 
-- API keys stay in `.env` and are never committed.
-- Random seed is fixed to 42.
-- AI assistants were used to help structure and improve parts of the code (edit this section to match your team's use).
