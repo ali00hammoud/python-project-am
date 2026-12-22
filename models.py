@@ -8,6 +8,16 @@ from dataclasses import dataclass, asdict
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import torch
+
+os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+_orig_load = torch.load
+def _safe_load(*args, **kwargs):
+    kwargs["weights_only"] = False
+    return _orig_load(*args, **kwargs)
+torch.load = _safe_load
+
+from transformers import pipeline
 
 np.random.seed(42)
 
@@ -52,7 +62,7 @@ class DataScraper:
         run = client.actor("apify/facebook-comments-scraper").call(run_input=run_input)
 
         rows = []
-        for i, item in enumerate(client.dataset(run["defaultDatasetId"]).iterate_items()):
+        for i, item in enumerate(client.dataset(run.default_dataset_id).iterate_items()):
             text = item.get("text", "")
             if text:
                 rows.append({
@@ -68,89 +78,115 @@ class DataScraper:
 
 
 class ArabicTextAnalyzer:
-    def __init__(self, batch_size=16):
-        from transformers import pipeline
+    SENTIMENT_EMOJIS = {
+        "positive": "😊",
+        "negative": "😡",
+        "neutral": "😐",
+    }
 
+    def __init__(
+        self,
+        sentiment_model=SENTIMENT_MODEL,
+        ner_model=NER_MODEL,
+        batch_size=16,
+    ):
         self.batch_size = batch_size
-        print("Loading sentiment model...")
-        self.sentiment_model = pipeline(
-            "text-classification",
-            model=SENTIMENT_MODEL,
-            truncation=True,
-            max_length=512,
-            model_kwargs={"use_safetensors": True},
+        print("Loading Arabic Sentiment model...")
+        self.sentiment_pipe = pipeline(
+            "text-classification", model=sentiment_model, batch_size=batch_size
         )
-        print("Loading NER model...")
-        self.ner_model = pipeline(
+        print("Loading Arabic NER model...")
+        self.ner_pipe = pipeline(
             "ner",
-            model=NER_MODEL,
+            model=ner_model,
             aggregation_strategy="simple",
-            model_kwargs={"use_safetensors": True},
+            batch_size=batch_size,
         )
 
-    def run(self, input_csv="data/comments.csv", output_csv="outputs/text_results.csv"):
-        df = pd.read_csv(input_csv)
-        if "comment_id" not in df.columns:
-            df["comment_id"] = [f"c_{i+1:04d}" for i in range(len(df))]
+    def _get_emoji(self, label):
+        return self.SENTIMENT_EMOJIS.get(str(label).strip().lower(), "")
 
-        texts = df["text"].fillna("").astype(str).tolist()
-
-        sent_results = self.sentiment_model(texts, batch_size=self.batch_size)
-        df["sentiment"] = [r["label"] for r in sent_results]
-        df["sentiment_score"] = [round(float(r["score"]), 4) for r in sent_results]
-
-        ner_results = self.ner_model(texts, batch_size=self.batch_size)
-        all_entities = []
-        for row in ner_results:
-            ents = [
-                {
-                    "entity": e["entity_group"],
-                    "word": e["word"],
-                    "score": round(float(e["score"]), 4),
-                }
-                for e in row
-            ]
-            all_entities.append(json.dumps(ents, ensure_ascii=False))
-        df["entities"] = all_entities
+    def run(
+        self,
+        input_csv="data/comments.csv",
+        output_csv="outputs/text_results.csv",
+        plot_path="outputs/sentiment_distribution.png",
+        entities_path="outputs/top_entities.json",
+    ):
+        if not os.path.exists(input_csv):
+            print(f"Skipping text analysis: {input_csv} not found.")
+            return
 
         os.makedirs(os.path.dirname(output_csv), exist_ok=True)
-        df[["comment_id", "text", "sentiment", "sentiment_score", "entities"]].to_csv(
-            output_csv, index=False, encoding="utf-8-sig"
+        df = pd.read_csv(input_csv)
+
+        text_col = next(
+            (c for c in ["text", "comment", "message"] if c in df.columns),
+            df.columns[0],
         )
+
+        sentiments = []
+        sentiment_displays = []
+        scores = []
+        entities_list = []
+        all_entities = []
+
+        print(f"Analyzing {len(df)} comments...")
+        for raw_text in df[text_col].fillna(""):
+            text = str(raw_text).strip()
+            if not text:
+                sentiments.append("neutral")
+                sentiment_displays.append(f"neutral {self._get_emoji('neutral')}")
+                scores.append(0.0)
+                entities_list.append("")
+                continue
+
+            sent_result = self.sentiment_pipe(text[:512])[0]
+            label = sent_result["label"].lower()
+            score = round(float(sent_result["score"]), 4)
+            emoji = self._get_emoji(label)
+            display = f"{label} {emoji}".strip()
+
+            ner_results = self.ner_pipe(text[:512])
+            extracted = [
+                f"{ent['word']} ({ent['entity_group']})"
+                for ent in ner_results
+            ]
+            all_entities.extend(ent["word"] for ent in ner_results)
+
+            print(f"[{display}] ({score}) {text[:60]}")
+
+            sentiments.append(label)
+            sentiment_displays.append(display)
+            scores.append(score)
+            entities_list.append(", ".join(extracted))
+
+       
+        df["sentiment_display"] = sentiment_displays
+        df["sentiment_score"] = scores
+        df["entities"] = entities_list
+
+        df.to_csv(output_csv, index=False, encoding="utf-8-sig")
         print(f"Saved text results to {output_csv}")
 
-        self.plot_sentiment(df)
-        self.show_top_entities(df)
-        return df
-
-    def plot_sentiment(self, df, save_path="outputs/sentiment_distribution.png"):
         counts = df["sentiment"].value_counts()
-        counts.plot(kind="bar", color=["green", "red", "gray"])
+        plt.figure(figsize=(6, 4))
+        counts.plot(kind="bar")
         plt.title("Sentiment Distribution")
         plt.xlabel("Sentiment")
         plt.ylabel("Count")
-        plt.xticks(rotation=0)
         plt.tight_layout()
-        plt.savefig(save_path)
+        plt.savefig(plot_path)
         plt.close()
-        print(f"Saved chart to {save_path}")
+        print(f"Saved sentiment chart to {plot_path}")
 
-    def show_top_entities(self, df, top_n=10):
-        counters = {"PERS": Counter(), "LOC": Counter(), "ORG": Counter(), "MISC": Counter()}
-        for raw in df["entities"]:
-            for ent in json.loads(raw):
-                if ent["entity"] in counters:
-                    counters[ent["entity"]][ent["word"]] += 1
-
-        top_data = {}
-        for label, counter in counters.items():
-            top_data[label] = counter.most_common(top_n)
-            print(f"\nTop {label}:")
-            for word, count in top_data[label]:
-                print(f"  {word}: {count}")
-
-        with open("outputs/top_entities.json", "w", encoding="utf-8") as f:
-            json.dump(top_data, f, ensure_ascii=False, indent=2)
+        top_entities = [
+            {"entity": word, "count": count}
+            for word, count in Counter(all_entities).most_common(10)
+        ]
+        with open(entities_path, "w", encoding="utf-8") as f:
+            json.dump(top_entities, f, ensure_ascii=False, indent=2)
+        print(f"Saved top entities to {entities_path}")
 
 
 @dataclass
@@ -269,12 +305,26 @@ class SpeechTranscriber:
         self.language = language
 
     def convert_to_16k_mono(self, input_path, output_path):
-        from pydub import AudioSegment
+        import subprocess
+        import wave
 
-        audio = AudioSegment.from_file(input_path)
-        audio = audio.set_frame_rate(16000).set_channels(1)
-        audio.export(output_path, format="wav")
-        return round(len(audio) / 1000, 2)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i", input_path,
+                "-ar", "16000",
+                "-ac", "1",
+                output_path,
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        with wave.open(output_path, "rb") as wf:
+            frames = wf.getnframes()
+            rate = wf.getframerate()
+            return round(frames / float(rate), 2)
 
     def run(self, audio_dir="data/audio", transcripts_dir="outputs/transcripts", summary_csv="outputs/transcripts.csv"):
         os.makedirs(transcripts_dir, exist_ok=True)

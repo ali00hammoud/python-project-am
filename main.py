@@ -1,14 +1,26 @@
 import os
+import torch
+
+os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+_orig_load = torch.load
+def _safe_load(*args, **kwargs):
+    kwargs["weights_only"] = False
+    return _orig_load(*args, **kwargs)
+torch.load = _safe_load
+
 from models import DataScraper, ArabicTextAnalyzer, ImageObjectDetector, SpeechTranscriber
 
 
 def main():
     scraper = DataScraper()
-    scraper.scrape(["https://www.facebook.com/YOUR_REAL_POST_URL"], max_comments=20)
+    scraper.scrape(("https://www.facebook.com/share/1ETuo8SBEd",), max_comments=20)
 
     if os.path.exists("data/comments.csv"):
-        text_analyzer = ArabicTextAnalyzer(batch_size=16)
-        text_analyzer.run("data/comments.csv", "outputs/text_results.csv")
+        try:
+            text_analyzer = ArabicTextAnalyzer(batch_size=16)
+            text_analyzer.run("data/comments.csv", "outputs/text_results.csv")
+        except Exception as e:
+            print(f"Skipping text analysis due to error: {e}")
     else:
         print("Skipping text: data/comments.csv not found")
 

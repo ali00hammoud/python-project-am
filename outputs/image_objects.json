@@ -1,0 +1,84 @@
+{
+  "IMG_20180622_134600.webp": [
+    {
+      "label": "car",
+      "confidence": 0.8074,
+      "bbox": [
+        1056,
+        2543,
+        1858,
+        3006
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.7629,
+      "bbox": [
+        2204,
+        2591,
+        2376,
+        2912
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "right"
+    },
+    {
+      "label": "car",
+      "confidence": 0.7493,
+      "bbox": [
+        321,
+        2254,
+        652,
+        2497
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "left"
+    }
+  ],
+  "images.jpg": [
+    {
+      "label": "potted plant",
+      "confidence": 0.7821,
+      "bbox": [
+        226,
+        293,
+        312,
+        417
+      ],
+      "color": "brown",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "vase",
+      "confidence": 0.7788,
+      "bbox": [
+        251,
+        357,
+        297,
+        417
+      ],
+      "color": "brown",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "potted plant",
+      "confidence": 0.3599,
+      "bbox": [
+        111,
+        252,
+        142,
+        289
+      ],
+      "color": "brown",
+      "size": "small",
+      "position": "left"
+    }
+  ]
+}
