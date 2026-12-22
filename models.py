@@ -29,13 +29,42 @@ def clean_arabic_text(text):
 
 
 class DataScraper:
-    def __init__(self, data_dir="data"):
+    def __init__(self, data_dir="data", api_token=None):
         self.data_dir = data_dir
+        self.api_token = api_token or os.getenv("APIFY_TOKEN")
+        os.makedirs(self.data_dir, exist_ok=True)
         os.makedirs(os.path.join(data_dir, "images"), exist_ok=True)
         os.makedirs(os.path.join(data_dir, "audio"), exist_ok=True)
 
-    def scrape(self, post_urls, max_comments=600):
-        raise NotImplementedError("Apify scraping will be added next.")
+    def scrape(self, post_urls, max_comments=100, output_csv=None):
+        from apify_client import ApifyClient
+
+        if not self.api_token:
+            raise ValueError("Set your APIFY_TOKEN environment variable first.")
+
+        client = ApifyClient(self.api_token)
+        run_input = {
+            "startUrls": [{"url": url} for url in post_urls],
+            "resultsLimit": max_comments,
+        }
+
+        print("Running Apify Facebook Comments Scraper...")
+        run = client.actor("apify/facebook-comments-scraper").call(run_input=run_input)
+
+        rows = []
+        for i, item in enumerate(client.dataset(run["defaultDatasetId"]).iterate_items()):
+            text = item.get("text", "")
+            if text:
+                rows.append({
+                    "comment_id": f"c_{i+1:04d}",
+                    "text": text,
+                })
+
+        df = pd.DataFrame(rows)
+        output_csv = output_csv or os.path.join(self.data_dir, "comments.csv")
+        df.to_csv(output_csv, index=False, encoding="utf-8-sig")
+        print(f"Saved {len(df)} comments to {output_csv}")
+        return df
 
 
 class ArabicTextAnalyzer:
@@ -49,12 +78,14 @@ class ArabicTextAnalyzer:
             model=SENTIMENT_MODEL,
             truncation=True,
             max_length=512,
+            model_kwargs={"use_safetensors": True},
         )
         print("Loading NER model...")
         self.ner_model = pipeline(
             "ner",
             model=NER_MODEL,
             aggregation_strategy="simple",
+            model_kwargs={"use_safetensors": True},
         )
 
     def run(self, input_csv="data/comments.csv", output_csv="outputs/text_results.csv"):
@@ -105,7 +136,7 @@ class ArabicTextAnalyzer:
         print(f"Saved chart to {save_path}")
 
     def show_top_entities(self, df, top_n=10):
-        counters = {"PER": Counter(), "LOC": Counter(), "ORG": Counter()}
+        counters = {"PERS": Counter(), "LOC": Counter(), "ORG": Counter(), "MISC": Counter()}
         for raw in df["entities"]:
             for ent in json.loads(raw):
                 if ent["entity"] in counters:
@@ -284,29 +315,3 @@ class SpeechTranscriber:
         df.to_csv(summary_csv, index=False, encoding="utf-8-sig")
         print(f"Saved transcripts summary to {summary_csv}")
         return df
-
-
-def main():
-    if os.path.exists("data/comments.csv"):
-        text_analyzer = ArabicTextAnalyzer(batch_size=16)
-        text_analyzer.run("data/comments.csv", "outputs/text_results.csv")
-    else:
-        print("Skipping text: data/comments.csv not found")
-
-    if os.path.exists("data/images") and os.listdir("data/images"):
-        detector = ImageObjectDetector()
-        detector.run("data/images", "outputs/image_objects.json", "outputs/annotated")
-    else:
-        print("Skipping images: data/images is empty")
-
-    if os.path.exists("data/audio") and os.listdir("data/audio"):
-        transcriber = SpeechTranscriber()
-        transcriber.run("data/audio", "outputs/transcripts", "outputs/transcripts.csv")
-    else:
-        print("Skipping speech: data/audio is empty")
-
-    print("Done!")
-
-
-if __name__ == "__main__":
-    main()
