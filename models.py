@@ -17,10 +17,24 @@ YOLO_MODEL = "yolov8n.pt"
 WHISPER_SIZE = "base"
 
 
+EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0001F1E6-\U0001F1FF"
+    "\U0000FE0F"
+    "]+",
+    flags=re.UNICODE,
+)
+ARABIC_DIACRITICS_RE = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u0640]")
+
+
 def clean_arabic_text(text):
+    """Normalise Arabic text: remove URLs and diacritics, unify letters, collapse spaces."""
     if not isinstance(text, str):
         return ""
-    text = re.sub(r"http\S+|www\.\S+", "", text)
+    text = re.sub(r"http\S+|www\.\S+", " ", text)
+    text = ARABIC_DIACRITICS_RE.sub("", text)
     text = re.sub(r"[إأآا]", "ا", text)
     text = re.sub(r"ى", "ي", text)
     text = re.sub(r"ة", "ه", text)
@@ -28,15 +42,68 @@ def clean_arabic_text(text):
     return text
 
 
+def is_emoji_only(text):
+    """Return True when the text has no letters or digits (emoji or symbols only)."""
+    return not re.search(r"\w", EMOJI_RE.sub("", text))
+
+
+def anonymize_usernames(df, column="username"):
+    """Replace usernames with user_001, user_002, ... in order of first appearance."""
+    if column not in df.columns:
+        return df
+    mapping = {}
+
+    def to_anon(value):
+        if not isinstance(value, str) or not value.strip():
+            return ""
+        if value not in mapping:
+            mapping[value] = f"user_{len(mapping) + 1:03d}"
+        return mapping[value]
+
+    df = df.copy()
+    df[column] = df[column].map(to_anon)
+    return df
+
+
+def clean_comments(df, text_column="text"):
+    """Clean scraped comments and anonymise usernames.
+
+    Removes empty, URL-only, emoji-only and duplicate comments, normalises the
+    Arabic text and keeps the original text in the column raw_text.
+    """
+    if text_column not in df.columns:
+        raise ValueError(f"Missing text column: {text_column}")
+    df = anonymize_usernames(df)
+    df = df.copy()
+    df["raw_text"] = df[text_column].fillna("").astype(str)
+    df[text_column] = df["raw_text"].map(clean_arabic_text)
+    df = df[df[text_column].str.len() > 0]
+    df = df[~df[text_column].map(is_emoji_only)]
+    df = df.drop_duplicates(subset=[text_column], keep="first")
+    if "comment_id" not in df.columns:
+        df.insert(0, "comment_id", [f"c_{i + 1:04d}" for i in range(len(df))])
+    return df.reset_index(drop=True)
+
+
 class DataScraper:
-    def __init__(self, data_dir="data", api_token=None):
+    """Scrape public comments with Apify from Python and clean them."""
+
+    def __init__(self, data_dir="data", api_token=None, actor_id=None):
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv()
+        except ImportError:
+            pass
         self.data_dir = data_dir
         self.api_token = api_token or os.getenv("APIFY_TOKEN")
+        self.actor_id = actor_id or os.getenv("APIFY_ACTOR_ID", "apify/facebook-comments-scraper")
         os.makedirs(self.data_dir, exist_ok=True)
         os.makedirs(os.path.join(data_dir, "images"), exist_ok=True)
         os.makedirs(os.path.join(data_dir, "audio"), exist_ok=True)
 
     def scrape(self, post_urls, max_comments=100, output_csv=None):
+        """Run the Apify actor, save raw comments and the cleaned data/comments.csv."""
         from apify_client import ApifyClient
 
         if not self.api_token:
@@ -48,22 +115,34 @@ class DataScraper:
             "resultsLimit": max_comments,
         }
 
-        print("Running Apify Facebook Comments Scraper...")
-        run = client.actor("apify/facebook-comments-scraper").call(run_input=run_input)
+        print(f"Running Apify actor {self.actor_id}...")
+        run = client.actor(self.actor_id).call(run_input=run_input)
 
         rows = []
-        for i, item in enumerate(client.dataset(run["defaultDatasetId"]).iterate_items()):
-            text = item.get("text", "")
-            if text:
-                rows.append({
-                    "comment_id": f"c_{i+1:04d}",
+        for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+            text = item.get("text") or item.get("comment") or ""
+            if not text:
+                continue
+            rows.append(
+                {
+                    "comment_id": item.get("id") or item.get("commentId") or "",
+                    "post_id": item.get("postId") or item.get("postUrl") or item.get("facebookUrl") or "",
+                    "date": item.get("date") or item.get("timestamp") or item.get("createdAt") or "",
+                    "likes": item.get("likesCount", item.get("likes")),
+                    "username": item.get("profileName") or item.get("username") or item.get("authorName") or item.get("userName") or "",
                     "text": text,
-                })
+                }
+            )
 
-        df = pd.DataFrame(rows)
+        raw_df = pd.DataFrame(rows)
+        raw_path = os.path.join(self.data_dir, "comments_raw.csv")
+        raw_df.to_csv(raw_path, index=False, encoding="utf-8-sig")
+        print(f"Saved {len(raw_df)} raw comments to {raw_path}")
+
+        df = clean_comments(raw_df)
         output_csv = output_csv or os.path.join(self.data_dir, "comments.csv")
         df.to_csv(output_csv, index=False, encoding="utf-8-sig")
-        print(f"Saved {len(df)} comments to {output_csv}")
+        print(f"Saved {len(df)} cleaned comments to {output_csv}")
         return df
 
 

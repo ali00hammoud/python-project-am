@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+Pillow
+transformers
+torch
+ultralytics
+openai-whisper
+pydub
+apify-client
+python-dotenv
+requests

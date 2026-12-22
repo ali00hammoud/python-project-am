@@ -1,28 +1,55 @@
+import argparse
 import os
+
 from models import DataScraper, ArabicTextAnalyzer, ImageObjectDetector, SpeechTranscriber
 
 
 def main():
-    scraper = DataScraper()
-    scraper.scrape(["https://www.facebook.com/YOUR_REAL_POST_URL"], max_comments=20)
+    parser = argparse.ArgumentParser(
+        description="Project 1 pipeline: Apify + AraBERT + YOLO + Whisper"
+    )
+    parser.add_argument(
+        "--scrape",
+        nargs="+",
+        metavar="URL",
+        help="Post URLs to scrape with Apify before analysis",
+    )
+    parser.add_argument("--max-comments", type=int, default=100)
+    parser.add_argument("--skip-text", action="store_true")
+    parser.add_argument("--skip-images", action="store_true")
+    parser.add_argument("--skip-speech", action="store_true")
+    args = parser.parse_args()
 
-    if os.path.exists("data/comments.csv"):
-        text_analyzer = ArabicTextAnalyzer(batch_size=16)
-        text_analyzer.run("data/comments.csv", "outputs/text_results.csv")
-    else:
-        print("Skipping text: data/comments.csv not found")
+    if args.scrape:
+        scraper = DataScraper()
+        scraper.scrape(args.scrape, max_comments=args.max_comments)
 
-    if os.path.exists("data/images") and os.listdir("data/images"):
-        detector = ImageObjectDetector()
-        detector.run("data/images", "outputs/image_objects.json", "outputs/annotated")
-    else:
-        print("Skipping images: data/images is empty")
+    if not args.skip_text:
+        if os.path.exists("data/comments.csv"):
+            text_analyzer = ArabicTextAnalyzer(batch_size=16)
+            text_analyzer.run("data/comments.csv", "outputs/text_results.csv")
+        else:
+            print("Skipping text: data/comments.csv not found")
 
-    if os.path.exists("data/audio") and os.listdir("data/audio"):
-        transcriber = SpeechTranscriber()
-        transcriber.run("data/audio", "outputs/transcripts", "outputs/transcripts.csv")
-    else:
-        print("Skipping speech: data/audio is empty")
+    if not args.skip_images:
+        if os.path.exists("data/images") and os.listdir("data/images"):
+            detector = ImageObjectDetector()
+            detector.run("data/images", "outputs/image_objects.json", "outputs/annotated")
+        else:
+            print("Skipping images: data/images is empty")
+
+    if not args.skip_speech:
+        if os.path.exists("data/audio") and os.listdir("data/audio"):
+            if not any(
+                f.lower().endswith((".mp3", ".wav", ".m4a", ".ogg", ".mp4"))
+                for f in os.listdir("data/audio")
+            ):
+                print("Skipping speech: no audio files in data/audio")
+            else:
+                transcriber = SpeechTranscriber()
+                transcriber.run("data/audio", "outputs/transcripts", "outputs/transcripts.csv")
+        else:
+            print("Skipping speech: data/audio is empty")
 
     print("Done!")
 
