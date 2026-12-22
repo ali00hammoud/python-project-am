@@ -182,3 +182,7 @@ cython_debug/
 __pycache__/
 *.pyc
 .env
+
+# Project 1
+outputs/tmp_wav/
+*.pt
