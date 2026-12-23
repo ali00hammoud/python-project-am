@@ -1,18 +1,44 @@
-[
-  {
-    "entity": "أرامكس",
-    "count": 1
-  },
-  {
-    "entity": "بيروت",
-    "count": 1
-  },
-  {
-    "entity": "الله",
-    "count": 1
-  },
-  {
-    "entity": "أحمد",
-    "count": 1
-  }
-]
+{
+  "LOC": [
+    {
+      "entity": "بل",
+      "count": 2
+    },
+    {
+      "entity": "كون",
+      "count": 2
+    },
+    {
+      "entity": "وفلسطين",
+      "count": 1
+    }
+  ],
+  "ORG": [
+    {
+      "entity": "زب الله",
+      "count": 1
+    }
+  ],
+  "PER": [
+    {
+      "entity": "اسر",
+      "count": 2
+    },
+    {
+      "entity": "اءيل",
+      "count": 2
+    },
+    {
+      "entity": "N",
+      "count": 1
+    },
+    {
+      "entity": "iyelna Bhal Tne",
+      "count": 1
+    },
+    {
+      "entity": "نصرالله",
+      "count": 1
+    }
+  ]
+}

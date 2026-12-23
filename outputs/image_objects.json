@@ -1,84 +1,527 @@
 {
-  "IMG_20180622_134600.webp": [
+  "img_01.jpg": [],
+  "img_02.jpg": [
     {
-      "label": "car",
-      "confidence": 0.8074,
+      "label": "person",
+      "confidence": 0.777,
       "bbox": [
-        1056,
-        2543,
-        1858,
-        3006
+        426,
+        87,
+        493,
+        150
       ],
-      "color": "black",
+      "color": "red",
+      "size": "small",
+      "position": "top-right"
+    }
+  ],
+  "img_03.jpg": [],
+  "img_04.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.7857,
+      "bbox": [
+        213,
+        253,
+        268,
+        412
+      ],
+      "color": "blue",
       "size": "small",
       "position": "center"
     },
     {
       "label": "person",
-      "confidence": 0.7629,
+      "confidence": 0.7669,
       "bbox": [
-        2204,
-        2591,
-        2376,
-        2912
+        260,
+        267,
+        320,
+        412
       ],
-      "color": "gray",
+      "color": "blue",
       "size": "small",
-      "position": "right"
+      "position": "center"
     },
     {
-      "label": "car",
-      "confidence": 0.7493,
+      "label": "person",
+      "confidence": 0.7435,
       "bbox": [
-        321,
-        2254,
-        652,
-        2497
+        112,
+        251,
+        204,
+        411
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.6777,
+      "bbox": [
+        350,
+        289,
+        454,
+        411
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.5957,
+      "bbox": [
+        467,
+        239,
+        511,
+        400
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "backpack",
+      "confidence": 0.4118,
+      "bbox": [
+        303,
+        325,
+        358,
+        410
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.3946,
+      "bbox": [
+        43,
+        263,
+        123,
+        411
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.3298,
+      "bbox": [
+        442,
+        237,
+        478,
+        346
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.3203,
+      "bbox": [
+        0,
+        337,
+        41,
+        412
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.2671,
+      "bbox": [
+        190,
+        251,
+        227,
+        315
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "center"
+    }
+  ],
+  "img_05.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.9251,
+      "bbox": [
+        0,
+        119,
+        128,
+        410
+      ],
+      "color": "blue",
+      "size": "medium",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8955,
+      "bbox": [
+        240,
+        114,
+        402,
+        409
+      ],
+      "color": "black",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8405,
+      "bbox": [
+        113,
+        94,
+        263,
+        412
+      ],
+      "color": "blue",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.5475,
+      "bbox": [
+        417,
+        189,
+        439,
+        248
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.5449,
+      "bbox": [
+        473,
+        185,
+        509,
+        331
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.5321,
+      "bbox": [
+        473,
+        186,
+        495,
+        300
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.5215,
+      "bbox": [
+        441,
+        84,
+        511,
+        406
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.4523,
+      "bbox": [
+        392,
+        131,
+        465,
+        259
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "top-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.3684,
+      "bbox": [
+        385,
+        100,
+        471,
+        409
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.2529,
+      "bbox": [
+        391,
+        137,
+        423,
+        193
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "top-right"
+    }
+  ],
+  "img_06.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.8583,
+      "bbox": [
+        268,
+        182,
+        420,
+        407
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8233,
+      "bbox": [
+        8,
+        173,
+        136,
+        395
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "middle-left"
+    },
+    {
+      "label": "potted plant",
+      "confidence": 0.8054,
+      "bbox": [
+        187,
+        125,
+        263,
+        300
+      ],
+      "color": "green",
+      "size": "small",
+      "position": "top-center"
+    },
+    {
+      "label": "horse",
+      "confidence": 0.4942,
+      "bbox": [
+        293,
+        224,
+        469,
+        410
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "cup",
+      "confidence": 0.3661,
+      "bbox": [
+        244,
+        289,
+        262,
+        310
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "cup",
+      "confidence": 0.3404,
+      "bbox": [
+        183,
+        287,
+        199,
+        313
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "potted plant",
+      "confidence": 0.2794,
+      "bbox": [
+        144,
+        366,
+        225,
+        412
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "center"
+    }
+  ],
+  "img_07.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.9022,
+      "bbox": [
+        300,
+        79,
+        484,
+        292
+      ],
+      "color": "gray",
+      "size": "medium",
+      "position": "top-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8545,
+      "bbox": [
+        31,
+        78,
+        212,
+        292
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "top-left"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.6827,
+      "bbox": [
+        365,
+        180,
+        401,
+        290
       ],
       "color": "gray",
       "size": "small",
-      "position": "left"
+      "position": "middle-right"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.6342,
+      "bbox": [
+        140,
+        208,
+        182,
+        291
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-left"
     }
   ],
-  "images.jpg": [
+  "img_08.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.5432,
+      "bbox": [
+        426,
+        89,
+        493,
+        151
+      ],
+      "color": "red",
+      "size": "small",
+      "position": "top-right"
+    }
+  ],
+  "img_09.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.6785,
+      "bbox": [
+        427,
+        93,
+        493,
+        150
+      ],
+      "color": "orange",
+      "size": "small",
+      "position": "top-right"
+    }
+  ],
+  "img_10.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.9178,
+      "bbox": [
+        0,
+        124,
+        111,
+        305
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.9047,
+      "bbox": [
+        218,
+        122,
+        387,
+        304
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "middle-right"
+    },
     {
       "label": "potted plant",
-      "confidence": 0.7821,
+      "confidence": 0.7325,
       "bbox": [
-        226,
-        293,
-        312,
-        417
+        155,
+        85,
+        225,
+        214
+      ],
+      "color": "green",
+      "size": "small",
+      "position": "top-center"
+    },
+    {
+      "label": "dining table",
+      "confidence": 0.5465,
+      "bbox": [
+        128,
+        214,
+        252,
+        305
       ],
       "color": "brown",
       "size": "medium",
       "position": "center"
     },
     {
-      "label": "vase",
-      "confidence": 0.7788,
+      "label": "cup",
+      "confidence": 0.312,
       "bbox": [
-        251,
-        357,
-        297,
-        417
+        150,
+        206,
+        165,
+        230
       ],
-      "color": "brown",
+      "color": "orange",
       "size": "small",
       "position": "center"
-    },
-    {
-      "label": "potted plant",
-      "confidence": 0.3599,
-      "bbox": [
-        111,
-        252,
-        142,
-        289
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "left"
     }
   ]
 }

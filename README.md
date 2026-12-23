@@ -1,75 +1,33 @@
+
 # Project 1: Specialised Models Pipeline
 
 Programming Languages for Data Science course project, Lebanese University (2026-2027).
 
-Pipeline: Apify scraping -> AraBERT (sentiment + NER) -> YOLO (objects + 3 attributes) -> Whisper (speech-to-text).
+Pipeline: Apify scraping -> CAMeLBERT (Arabic sentiment + per-comment NER) -> YOLOv8 (objects + color/size/position attributes).
 
 ## Setup
 
-Requires Python >= 3.10 and `ffmpeg` on PATH (for audio conversion).
+Requires Python >= 3.11.
 
 ```bash
 python -m venv .venv
-.venv/Scripts/activate        # Windows, use source .venv/bin/activate on Linux/macOS
+.venv\Scripts\activate        # Windows PowerShell
 pip install -r requirements.txt
-cp .env.example .env          # then put your APIFY_TOKEN in .env
+copy .env.example .env        # then add your real APIFY_TOKEN in .env
 ```
 
 ## Run
 
-Run the parts whose input is present in `data/`:
+1. Open `main.py`.
+2. Paste your public Facebook URL(s) inside `URLS = [...]`.
+3. Click Run in VS Code (or run `python main.py` in PowerShell).
 
-```bash
-python main.py
-```
+Set `SCRAPE_NEW_DATA = False` in `main.py` if you want to re-run analysis on existing files in `data/` without using Apify credits.
 
-Scrape public comments first, then run the whole pipeline:
+## Inputs
 
-```bash
-python main.py --scrape "https://www.facebook.com/POST_URL" --max-comments 600
-```
-
-Use `--skip-text`, `--skip-images` or `--skip-speech` to skip a part.
-
-Inputs:
-
-- `data/comments.csv` - columns `comment_id`, `text` (more columns are allowed).
-- `data/images/` - `.jpg` / `.png` / `.webp` images.
-- `data/audio/` - `.mp3` / `.wav` / `.m4a` / `.ogg` / `.mp4` tracks.
-
-Outputs:
-
-- `outputs/text_results.csv` - `comment_id, text, sentiment, sentiment_score, entities`.
-- `outputs/sentiment_distribution.png`, `outputs/top_entities.json`.
-- `outputs/image_objects.json`, annotated images in `outputs/annotated/`.
-- `outputs/transcripts/<track_id>.txt`, `outputs/transcripts.csv`.
-
-## Data cleaning
-
-`DataScraper.scrape` saves `data/comments_raw.csv`, then cleans the comments with
-`clean_comments`:
-
-- usernames become `user_001`, `user_002`, ... (anonymised),
-- empty, URL-only, emoji-only and duplicate comments are removed,
-- Arabic text is normalised (alef, alef maqsura, ta marbuta, diacritics, spaces).
-
-The original text is kept in the column `raw_text`.
-
-## Files
-
-| File | Content |
-|------|---------|
-| `main.py` | command-line entry point |
-| `models.py` | `DataScraper`, `clean_comments`, `ArabicTextAnalyzer`, `DetectedObject`, `make_class`, `ImageObjectDetector`, `SpeechTranscriber` |
-| `text_model.py` | small test of a sentiment pipeline (XLM-RoBERTa) |
-
-## Models
-
-| Task | Model | Source |
-|------|-------|--------|
-| Sentiment | `CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment` | Hugging Face |
-| NER | `CAMeL-Lab/bert-base-arabic-camelbert-mix-ner` | Hugging Face |
-| Objects | `yolov8n.pt` | Ultralytics |
-| Speech | Whisper `base`, language `ar` | OpenAI Whisper |
+- `data/comments_raw.csv` - raw scraped comments (saved automatically).
+- `data/comments.csv` - cleaned comments with `raw_text` and `text` columns.
+- `data/images/` - `.jpg` / `.jpeg` / `.png` / `.webp` images.
 
 
