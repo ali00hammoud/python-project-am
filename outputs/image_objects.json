@@ -1,526 +1,411 @@
 {
-  "img_01.jpg": [],
-  "img_02.jpg": [
+  "img_01.jpg": [
+    {
+      "label": "hot dog",
+      "confidence": 0.3291,
+      "bbox": [
+        143,
+        186,
+        237,
+        259
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "bottom-center"
+    },
     {
       "label": "person",
-      "confidence": 0.777,
+      "confidence": 0.2985,
       "bbox": [
-        426,
-        87,
-        493,
-        150
+        145,
+        187,
+        371,
+        258
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "bottom-center"
+    },
+    {
+      "label": "book",
+      "confidence": 0.274,
+      "bbox": [
+        80,
+        35,
+        250,
+        248
+      ],
+      "color": "white",
+      "size": "large",
+      "position": "middle-left"
+    }
+  ],
+  "img_02.jpg": [
+    {
+      "label": "tie",
+      "confidence": 0.9179,
+      "bbox": [
+        124,
+        120,
+        135,
+        164
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "middle-left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8318,
+      "bbox": [
+        178,
+        53,
+        273,
+        223
+      ],
+      "color": "black",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8274,
+      "bbox": [
+        81,
+        78,
+        173,
+        228
+      ],
+      "color": "blue",
+      "size": "medium",
+      "position": "middle-left"
+    }
+  ],
+  "img_03.jpg": [
+    {
+      "label": "potted plant",
+      "confidence": 0.8568,
+      "bbox": [
+        402,
+        43,
+        515,
+        174
+      ],
+      "color": "orange",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.7848,
+      "bbox": [
+        280,
+        4,
+        321,
+        37
       ],
       "color": "red",
       "size": "small",
-      "position": "top-right"
+      "position": "top-center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.7672,
+      "bbox": [
+        53,
+        39,
+        412,
+        290
+      ],
+      "color": "red",
+      "size": "large",
+      "position": "center"
     }
   ],
-  "img_03.jpg": [],
   "img_04.jpg": [
     {
       "label": "person",
-      "confidence": 0.7857,
+      "confidence": 0.8282,
       "bbox": [
-        213,
-        253,
-        268,
-        412
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "person",
-      "confidence": 0.7669,
-      "bbox": [
-        260,
-        267,
-        320,
-        412
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "person",
-      "confidence": 0.7435,
-      "bbox": [
-        112,
-        251,
-        204,
-        411
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "middle-left"
-    },
-    {
-      "label": "person",
-      "confidence": 0.6777,
-      "bbox": [
-        350,
-        289,
-        454,
-        411
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.5957,
-      "bbox": [
-        467,
-        239,
-        511,
-        400
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "backpack",
-      "confidence": 0.4118,
-      "bbox": [
-        303,
-        325,
-        358,
-        410
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "person",
-      "confidence": 0.3946,
-      "bbox": [
-        43,
-        263,
-        123,
-        411
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "middle-left"
-    },
-    {
-      "label": "person",
-      "confidence": 0.3298,
-      "bbox": [
-        442,
-        237,
-        478,
-        346
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.3203,
-      "bbox": [
-        0,
-        337,
-        41,
-        412
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-left"
-    },
-    {
-      "label": "person",
-      "confidence": 0.2671,
-      "bbox": [
-        190,
-        251,
-        227,
-        315
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "center"
-    }
-  ],
-  "img_05.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.9251,
-      "bbox": [
-        0,
-        119,
-        128,
-        410
-      ],
-      "color": "blue",
-      "size": "medium",
-      "position": "middle-left"
-    },
-    {
-      "label": "person",
-      "confidence": 0.8955,
-      "bbox": [
-        240,
-        114,
-        402,
-        409
-      ],
-      "color": "black",
-      "size": "medium",
-      "position": "center"
-    },
-    {
-      "label": "person",
-      "confidence": 0.8405,
-      "bbox": [
-        113,
-        94,
-        263,
-        412
-      ],
-      "color": "blue",
-      "size": "medium",
-      "position": "center"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.5475,
-      "bbox": [
-        417,
-        189,
-        439,
-        248
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.5449,
-      "bbox": [
-        473,
-        185,
-        509,
-        331
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.5321,
-      "bbox": [
-        473,
-        186,
-        495,
-        300
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.5215,
-      "bbox": [
-        441,
-        84,
-        511,
-        406
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.4523,
-      "bbox": [
-        392,
-        131,
-        465,
-        259
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "top-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.3684,
-      "bbox": [
-        385,
-        100,
-        471,
-        409
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.2529,
-      "bbox": [
-        391,
-        137,
-        423,
-        193
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "top-right"
-    }
-  ],
-  "img_06.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.8583,
-      "bbox": [
-        268,
-        182,
-        420,
-        407
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "middle-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.8233,
-      "bbox": [
-        8,
-        173,
-        136,
-        395
-      ],
-      "color": "orange",
-      "size": "medium",
-      "position": "middle-left"
-    },
-    {
-      "label": "potted plant",
-      "confidence": 0.8054,
-      "bbox": [
-        187,
-        125,
-        263,
-        300
-      ],
-      "color": "green",
-      "size": "small",
-      "position": "top-center"
-    },
-    {
-      "label": "horse",
-      "confidence": 0.4942,
-      "bbox": [
-        293,
-        224,
-        469,
-        410
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "middle-right"
-    },
-    {
-      "label": "cup",
-      "confidence": 0.3661,
-      "bbox": [
-        244,
-        289,
-        262,
-        310
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "cup",
-      "confidence": 0.3404,
-      "bbox": [
-        183,
-        287,
-        199,
-        313
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "potted plant",
-      "confidence": 0.2794,
-      "bbox": [
-        144,
+        215,
+        83,
         366,
-        225,
-        412
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "center"
-    }
-  ],
-  "img_07.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.9022,
-      "bbox": [
-        300,
-        79,
-        484,
-        292
-      ],
-      "color": "gray",
-      "size": "medium",
-      "position": "top-right"
-    },
-    {
-      "label": "person",
-      "confidence": 0.8545,
-      "bbox": [
-        31,
-        78,
-        212,
-        292
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "top-left"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.6827,
-      "bbox": [
-        365,
-        180,
-        401,
-        290
-      ],
-      "color": "gray",
-      "size": "small",
-      "position": "middle-right"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.6342,
-      "bbox": [
-        140,
-        208,
-        182,
-        291
-      ],
-      "color": "blue",
-      "size": "small",
-      "position": "middle-left"
-    }
-  ],
-  "img_08.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.5432,
-      "bbox": [
-        426,
-        89,
-        493,
-        151
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "top-right"
-    }
-  ],
-  "img_09.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.6785,
-      "bbox": [
-        427,
-        93,
-        493,
-        150
-      ],
-      "color": "orange",
-      "size": "small",
-      "position": "top-right"
-    }
-  ],
-  "img_10.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.9178,
-      "bbox": [
-        0,
-        124,
-        111,
-        305
-      ],
-      "color": "orange",
-      "size": "medium",
-      "position": "middle-left"
-    },
-    {
-      "label": "person",
-      "confidence": 0.9047,
-      "bbox": [
-        218,
-        122,
-        387,
-        304
-      ],
-      "color": "orange",
-      "size": "medium",
-      "position": "middle-right"
-    },
-    {
-      "label": "potted plant",
-      "confidence": 0.7325,
-      "bbox": [
-        155,
-        85,
-        225,
-        214
-      ],
-      "color": "green",
-      "size": "small",
-      "position": "top-center"
-    },
-    {
-      "label": "dining table",
-      "confidence": 0.5465,
-      "bbox": [
-        128,
-        214,
-        252,
-        305
+        520
       ],
       "color": "brown",
       "size": "medium",
       "position": "center"
     },
     {
-      "label": "cup",
-      "confidence": 0.312,
+      "label": "cell phone",
+      "confidence": 0.6009,
       "bbox": [
-        150,
-        206,
-        165,
-        230
+        273,
+        87,
+        310,
+        154
+      ],
+      "color": "blue",
+      "size": "small",
+      "position": "top-center"
+    },
+    {
+      "label": "umbrella",
+      "confidence": 0.3638,
+      "bbox": [
+        423,
+        273,
+        564,
+        434
+      ],
+      "color": "white",
+      "size": "medium",
+      "position": "middle-right"
+    }
+  ],
+  "img_05.jpg": [
+    {
+      "label": "cup",
+      "confidence": 0.7695,
+      "bbox": [
+        183,
+        340,
+        444,
+        560
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.6561,
+      "bbox": [
+        461,
+        244,
+        525,
+        588
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    },
+    {
+      "label": "chair",
+      "confidence": 0.5941,
+      "bbox": [
+        264,
+        60,
+        388,
+        99
+      ],
+      "color": "brown",
+      "size": "small",
+      "position": "top-center"
+    }
+  ],
+  "img_06.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.7783,
+      "bbox": [
+        239,
+        54,
+        375,
+        508
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "cell phone",
+      "confidence": 0.765,
+      "bbox": [
+        285,
+        84,
+        313,
+        130
+      ],
+      "color": "white",
+      "size": "small",
+      "position": "top-center"
+    },
+    {
+      "label": "umbrella",
+      "confidence": 0.2526,
+      "bbox": [
+        442,
+        297,
+        578,
+        456
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "middle-right"
+    }
+  ],
+  "img_07.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.782,
+      "bbox": [
+        42,
+        1,
+        550,
+        590
+      ],
+      "color": "blue",
+      "size": "large",
+      "position": "center"
+    },
+    {
+      "label": "remote",
+      "confidence": 0.36,
+      "bbox": [
+        227,
+        0,
+        323,
+        86
       ],
       "color": "orange",
       "size": "small",
+      "position": "top-center"
+    },
+    {
+      "label": "cell phone",
+      "confidence": 0.3021,
+      "bbox": [
+        227,
+        0,
+        324,
+        87
+      ],
+      "color": "orange",
+      "size": "small",
+      "position": "top-center"
+    }
+  ],
+  "img_08.jpg": [
+    {
+      "label": "cell phone",
+      "confidence": 0.9292,
+      "bbox": [
+        77,
+        137,
+        215,
+        390
+      ],
+      "color": "green",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "bottle",
+      "confidence": 0.3129,
+      "bbox": [
+        217,
+        0,
+        295,
+        120
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "top-right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.2788,
+      "bbox": [
+        1,
+        183,
+        101,
+        525
+      ],
+      "color": "green",
+      "size": "medium",
+      "position": "bottom-left"
+    }
+  ],
+  "img_09.jpg": [
+    {
+      "label": "chair",
+      "confidence": 0.9029,
+      "bbox": [
+        0,
+        322,
+        158,
+        496
+      ],
+      "color": "white",
+      "size": "medium",
+      "position": "bottom-left"
+    },
+    {
+      "label": "chair",
+      "confidence": 0.815,
+      "bbox": [
+        175,
+        342,
+        373,
+        549
+      ],
+      "color": "gray",
+      "size": "medium",
+      "position": "bottom-center"
+    },
+    {
+      "label": "cup",
+      "confidence": 0.8104,
+      "bbox": [
+        284,
+        266,
+        309,
+        304
+      ],
+      "color": "orange",
+      "size": "small",
+      "position": "center"
+    }
+  ],
+  "img_10.jpg": [
+    {
+      "label": "cake",
+      "confidence": 0.8033,
+      "bbox": [
+        0,
+        0,
+        296,
+        258
+      ],
+      "color": "orange",
+      "size": "large",
+      "position": "top-center"
+    },
+    {
+      "label": "knife",
+      "confidence": 0.6353,
+      "bbox": [
+        82,
+        239,
+        296,
+        464
+      ],
+      "color": "orange",
+      "size": "large",
+      "position": "bottom-center"
+    },
+    {
+      "label": "dining table",
+      "confidence": 0.3654,
+      "bbox": [
+        0,
+        0,
+        296,
+        380
+      ],
+      "color": "orange",
+      "size": "large",
       "position": "center"
     }
   ]

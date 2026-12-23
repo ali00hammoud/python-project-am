@@ -2,11 +2,13 @@ pandas
 numpy
 matplotlib
 Pillow
+opencv-python
 transformers
 torch
 ultralytics
 openai-whisper
 pydub
+yt-dlp
 apify-client
 python-dotenv
 requests

@@ -1,43 +1,166 @@
 {
+  "PER": [],
   "LOC": [
     {
-      "entity": "بل",
-      "count": 2
+      "entity": "اليابان",
+      "count": 18
     },
     {
-      "entity": "كون",
-      "count": 2
+      "entity": "اوروبا",
+      "count": 7
     },
     {
-      "entity": "وفلسطين",
-      "count": 1
+      "entity": "كوريا الشماليه",
+      "count": 7
+    },
+    {
+      "entity": "ارمينيا",
+      "count": 5
+    },
+    {
+      "entity": "فيتنام",
+      "count": 5
+    },
+    {
+      "entity": "المغرب",
+      "count": 4
+    },
+    {
+      "entity": "امريكا",
+      "count": 4
+    },
+    {
+      "entity": "ايسلندا",
+      "count": 4
+    },
+    {
+      "entity": "بولندا",
+      "count": 4
+    },
+    {
+      "entity": "الامارات",
+      "count": 3
     }
   ],
   "ORG": [
     {
-      "entity": "زب الله",
+      "entity": "اليبان",
+      "count": 2
+    },
+    {
+      "entity": "Islam",
+      "count": 1
+    },
+    {
+      "entity": "الاتحاد الاوروبي",
+      "count": 1
+    },
+    {
+      "entity": "الازهر",
+      "count": 1
+    },
+    {
+      "entity": "الفتح",
+      "count": 1
+    },
+    {
+      "entity": "الفرس",
+      "count": 1
+    },
+    {
+      "entity": "نومبيو Numbeo",
+      "count": 1
+    },
+    {
+      "entity": "نيالون",
+      "count": 1
+    },
+    {
+      "entity": "وايران",
       "count": 1
     }
   ],
-  "PER": [
+  "MISC": [
     {
-      "entity": "اسر",
+      "entity": "الاسلام",
+      "count": 51
+    },
+    {
+      "entity": "الله",
+      "count": 29
+    },
+    {
+      "entity": "للاسلام",
       "count": 2
     },
     {
-      "entity": "اءيل",
+      "entity": "لله",
       "count": 2
     },
     {
-      "entity": "N",
+      "entity": "FROM",
       "count": 1
     },
     {
-      "entity": "iyelna Bhal Tne",
+      "entity": "السنه",
       "count": 1
     },
     {
-      "entity": "نصرالله",
+      "entity": "السيره",
+      "count": 1
+    },
+    {
+      "entity": "القران",
+      "count": 1
+    },
+    {
+      "entity": "المسيحيه",
+      "count": 1
+    },
+    {
+      "entity": "بالاسلام",
+      "count": 1
+    }
+  ],
+  "PERS": [
+    {
+      "entity": "محمد",
+      "count": 2
+    },
+    {
+      "entity": "Diablo",
+      "count": 1
+    },
+    {
+      "entity": "Divaio",
+      "count": 1
+    },
+    {
+      "entity": "Don",
+      "count": 1
+    },
+    {
+      "entity": "Farid",
+      "count": 1
+    },
+    {
+      "entity": "Frieden ohne Stnkerei",
+      "count": 1
+    },
+    {
+      "entity": "Mara Salvatrucha",
+      "count": 1
+    },
+    {
+      "entity": "Senkuu",
+      "count": 1
+    },
+    {
+      "entity": "Tarek AbouZekry",
+      "count": 1
+    },
+    {
+      "entity": "ادم",
       "count": 1
     }
   ]

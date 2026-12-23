@@ -1,0 +1,15 @@
+{
+  "python": "3.13.14",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "ultralytics": "8.4.253",
+  "openai-whisper": "20250625",
+  "opencv-python": "5.1.0.95",
+  "yt-dlp": "2026.12.12",
+  "apify-client": "3.6.1",
+  "sentiment_model": "CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment",
+  "ner_model": "CAMeL-Lab/bert-base-arabic-camelbert-mix-ner",
+  "yolo_model": "yolov8n.pt",
+  "whisper_model": "base",
+  "seed": 42
+}
