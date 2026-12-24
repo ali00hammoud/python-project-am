@@ -17,6 +17,7 @@ import os
 import platform
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -51,7 +52,7 @@ SENTIMENT_EMOJIS = {
     "neutral": "😐",
 }
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
-AUDIO_EXTENSIONS = (".wav", ".m4a", ".mp3", ".ogg", ".opus", ".aac")
+AUDIO_EXTENSIONS = (".wav", ".m4a", ".mp3", ".ogg", ".opus", ".aac", ".mp4")
 DEFAULT_SENTIMENT_MODEL = "CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment"
 DEFAULT_NER_MODEL = "CAMeL-Lab/bert-base-arabic-camelbert-mix-ner"
 DEFAULT_YOLO_MODEL = "yolov8n.pt"
@@ -1090,13 +1091,16 @@ class ImageObjectDetector:
             path = os.path.join(input_dir, fname)
             img = _read_image(path)
             if img is None:
-                os.remove(path)
+                os.makedirs(input_dir + "_rejected", exist_ok=True)
+                shutil.move(path, os.path.join(input_dir + "_rejected", fname))
+
                 logger.warning("Removed unreadable image: %s", path)
                 continue
             if self.has_enough_objects(img, min_objects):
                 valid.append(fname)
             else:
-                os.remove(path)
+                os.makedirs(input_dir + "_rejected", exist_ok=True)
+                shutil.move(path, os.path.join(input_dir + "_rejected", fname))
                 logger.info("Removed %s: fewer than %d distinct objects", fname, min_objects)
         return valid
 
