@@ -10,6 +10,7 @@
   "sentiment_model": "CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment",
   "ner_model": "CAMeL-Lab/bert-base-arabic-camelbert-mix-ner",
   "yolo_model": "yolov8n.pt",
-  "whisper_model": "base",
+  "whisper_model": "small",
+  "whisper_language": "ar",
   "seed": 42
 }

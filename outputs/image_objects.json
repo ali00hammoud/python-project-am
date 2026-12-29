@@ -11,7 +11,7 @@
       ],
       "color": "orange",
       "size": "medium",
-      "position": "bottom-center"
+      "position": "center"
     },
     {
       "label": "person",
@@ -24,7 +24,7 @@
       ],
       "color": "orange",
       "size": "medium",
-      "position": "bottom-center"
+      "position": "center"
     },
     {
       "label": "book",
@@ -37,7 +37,7 @@
       ],
       "color": "white",
       "size": "large",
-      "position": "middle-left"
+      "position": "left"
     }
   ],
   "img_02.jpg": [
@@ -52,7 +52,7 @@
       ],
       "color": "blue",
       "size": "small",
-      "position": "middle-left"
+      "position": "left"
     },
     {
       "label": "person",
@@ -78,7 +78,7 @@
       ],
       "color": "blue",
       "size": "medium",
-      "position": "middle-left"
+      "position": "left"
     }
   ],
   "img_03.jpg": [
@@ -93,7 +93,7 @@
       ],
       "color": "orange",
       "size": "medium",
-      "position": "middle-right"
+      "position": "right"
     },
     {
       "label": "person",
@@ -106,7 +106,7 @@
       ],
       "color": "red",
       "size": "small",
-      "position": "top-center"
+      "position": "center"
     },
     {
       "label": "person",
@@ -147,7 +147,7 @@
       ],
       "color": "blue",
       "size": "small",
-      "position": "top-center"
+      "position": "center"
     },
     {
       "label": "umbrella",
@@ -160,7 +160,7 @@
       ],
       "color": "white",
       "size": "medium",
-      "position": "middle-right"
+      "position": "right"
     }
   ],
   "img_05.jpg": [
@@ -188,7 +188,7 @@
       ],
       "color": "red",
       "size": "medium",
-      "position": "middle-right"
+      "position": "right"
     },
     {
       "label": "chair",
@@ -201,7 +201,7 @@
       ],
       "color": "brown",
       "size": "small",
-      "position": "top-center"
+      "position": "center"
     }
   ],
   "img_06.jpg": [
@@ -229,7 +229,7 @@
       ],
       "color": "white",
       "size": "small",
-      "position": "top-center"
+      "position": "center"
     },
     {
       "label": "umbrella",
@@ -242,48 +242,48 @@
       ],
       "color": "red",
       "size": "medium",
-      "position": "middle-right"
+      "position": "right"
     }
   ],
   "img_07.jpg": [
     {
       "label": "person",
-      "confidence": 0.782,
+      "confidence": 0.9053,
       "bbox": [
-        42,
-        1,
-        550,
-        590
+        390,
+        11,
+        509,
+        402
       ],
-      "color": "blue",
-      "size": "large",
+      "color": "white",
+      "size": "medium",
+      "position": "right"
+    },
+    {
+      "label": "person",
+      "confidence": 0.8564,
+      "bbox": [
+        150,
+        66,
+        226,
+        397
+      ],
+      "color": "black",
+      "size": "medium",
+      "position": "left"
+    },
+    {
+      "label": "person",
+      "confidence": 0.849,
+      "bbox": [
+        341,
+        51,
+        415,
+        387
+      ],
+      "color": "red",
+      "size": "medium",
       "position": "center"
-    },
-    {
-      "label": "remote",
-      "confidence": 0.36,
-      "bbox": [
-        227,
-        0,
-        323,
-        86
-      ],
-      "color": "orange",
-      "size": "small",
-      "position": "top-center"
-    },
-    {
-      "label": "cell phone",
-      "confidence": 0.3021,
-      "bbox": [
-        227,
-        0,
-        324,
-        87
-      ],
-      "color": "orange",
-      "size": "small",
-      "position": "top-center"
     }
   ],
   "img_08.jpg": [
@@ -311,7 +311,7 @@
       ],
       "color": "red",
       "size": "medium",
-      "position": "top-right"
+      "position": "right"
     },
     {
       "label": "person",
@@ -324,7 +324,7 @@
       ],
       "color": "green",
       "size": "medium",
-      "position": "bottom-left"
+      "position": "left"
     }
   ],
   "img_09.jpg": [
@@ -339,7 +339,7 @@
       ],
       "color": "white",
       "size": "medium",
-      "position": "bottom-left"
+      "position": "left"
     },
     {
       "label": "chair",
@@ -352,7 +352,7 @@
       ],
       "color": "gray",
       "size": "medium",
-      "position": "bottom-center"
+      "position": "center"
     },
     {
       "label": "cup",
@@ -380,7 +380,7 @@
       ],
       "color": "orange",
       "size": "large",
-      "position": "top-center"
+      "position": "center"
     },
     {
       "label": "knife",
@@ -393,7 +393,7 @@
       ],
       "color": "orange",
       "size": "large",
-      "position": "bottom-center"
+      "position": "center"
     },
     {
       "label": "dining table",

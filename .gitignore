@@ -22,3 +22,6 @@ build/
 
 # Jupyter
 .ipynb_checkpoints/
+yolov8n.pt
+__pycache__/
+*.pt

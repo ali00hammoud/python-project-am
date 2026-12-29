@@ -1,5 +1,46 @@
 {
-  "PER": [],
+  "PER": [
+    {
+      "entity": "محمد",
+      "count": 2
+    },
+    {
+      "entity": "Diablo",
+      "count": 1
+    },
+    {
+      "entity": "Divaio",
+      "count": 1
+    },
+    {
+      "entity": "Don",
+      "count": 1
+    },
+    {
+      "entity": "Farid",
+      "count": 1
+    },
+    {
+      "entity": "Frieden ohne Stnkerei",
+      "count": 1
+    },
+    {
+      "entity": "Mara Salvatrucha",
+      "count": 1
+    },
+    {
+      "entity": "Senkuu",
+      "count": 1
+    },
+    {
+      "entity": "Tarek AbouZekry",
+      "count": 1
+    },
+    {
+      "entity": "ادم",
+      "count": 1
+    }
+  ],
   "LOC": [
     {
       "entity": "اليابان",
@@ -22,6 +63,10 @@
       "count": 5
     },
     {
+      "entity": "الامارات",
+      "count": 4
+    },
+    {
       "entity": "المغرب",
       "count": 4
     },
@@ -36,10 +81,6 @@
     {
       "entity": "بولندا",
       "count": 4
-    },
-    {
-      "entity": "الامارات",
-      "count": 3
     }
   ],
   "ORG": [
@@ -83,15 +124,11 @@
   "MISC": [
     {
       "entity": "الاسلام",
-      "count": 51
+      "count": 54
     },
     {
       "entity": "الله",
       "count": 29
-    },
-    {
-      "entity": "للاسلام",
-      "count": 2
     },
     {
       "entity": "لله",
@@ -118,49 +155,11 @@
       "count": 1
     },
     {
-      "entity": "بالاسلام",
-      "count": 1
-    }
-  ],
-  "PERS": [
-    {
-      "entity": "محمد",
-      "count": 2
-    },
-    {
-      "entity": "Diablo",
+      "entity": "ديتول",
       "count": 1
     },
     {
-      "entity": "Divaio",
-      "count": 1
-    },
-    {
-      "entity": "Don",
-      "count": 1
-    },
-    {
-      "entity": "Farid",
-      "count": 1
-    },
-    {
-      "entity": "Frieden ohne Stnkerei",
-      "count": 1
-    },
-    {
-      "entity": "Mara Salvatrucha",
-      "count": 1
-    },
-    {
-      "entity": "Senkuu",
-      "count": 1
-    },
-    {
-      "entity": "Tarek AbouZekry",
-      "count": 1
-    },
-    {
-      "entity": "ادم",
+      "entity": "رياض",
       "count": 1
     }
   ]

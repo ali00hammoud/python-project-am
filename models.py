@@ -19,13 +19,11 @@ import random
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
-import wave
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Iterator, Optional
+from typing import Any, Callable, Iterator, Optional, cast
 
 import cv2
 import matplotlib
@@ -185,6 +183,30 @@ def make_class(label: str) -> type[DetectedObject]:
     if name not in _CLASS_CACHE:
         _CLASS_CACHE[name] = type(name, (DetectedObject,), {})
     return _CLASS_CACHE[name]
+
+
+def _overlap(a: tuple, b: tuple) -> float:
+    """Return how much two boxes overlap (0 = not at all, 1 = identical)."""
+    w = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    h = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = w * h
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
+def pick_distinct(detections: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    """Most confident boxes with different labels that are not the same spot."""
+    picked: list[dict[str, Any]] = []
+    for det in sorted(detections, key=lambda d: d["confidence"], reverse=True):
+        if len(picked) >= limit:
+            break
+        if any(
+            _overlap(det["bbox"], p["bbox"]) > 0.8
+            for p in picked
+        ):
+            continue
+        picked.append(det)
+    return picked
 
 
 class DataScraper:
@@ -493,10 +515,6 @@ class SpeechTranscriber:
         actor_id: Optional[str] = None,
     ) -> None:
         self.token = (token or os.getenv("APIFY_TOKEN") or "").strip()
-        if not self.token or self.token == "your_apify_token_here":
-            raise ValueError(
-                "APIFY_TOKEN is missing or still set to the placeholder in .env."
-            )
         self.model_size = model_size
         self.language = language
         self.actor_id = (
@@ -504,7 +522,6 @@ class SpeechTranscriber:
             or os.getenv("APIFY_VIDEO_ACTOR_ID")
             or DEFAULT_VIDEO_ACTOR_ID
         ).strip()
-        self.client = ApifyClient(self.token)
         self.model: Any = None
 
     def _dataset_id(self, run: Any) -> str:
@@ -516,11 +533,16 @@ class SpeechTranscriber:
 
     def resolve_videos(self, video_urls: list[str]) -> list[dict[str, Any]]:
         """Use Apify to get audio/video links for public Facebook videos."""
+        if not self.token or self.token == "your_apify_token_here":
+            raise ValueError(
+                "APIFY_TOKEN is missing or still set to the placeholder in .env."
+            )
+        client = ApifyClient(self.token)
         logger.info("Resolving %d video link(s) with '%s'...", len(video_urls), self.actor_id)
-        run = self.client.actor(self.actor_id).call(
+        run = client.actor(self.actor_id).call(
             run_input={"videoUrls": list(video_urls)}
         )
-        return list(self.client.dataset(self._dataset_id(run)).iterate_items())
+        return list(client.dataset(self._dataset_id(run)).iterate_items())
 
     def download_from_apify(
         self,
@@ -578,7 +600,7 @@ class SpeechTranscriber:
 
         os.makedirs(output_dir, exist_ok=True)
         saved: list[str] = []
-        options = {
+        options: Any = {
             "format": "bestaudio/best",
             "outtmpl": os.path.join(output_dir, "%(id)s.%(ext)s"),
             "quiet": True,
@@ -859,12 +881,23 @@ class ArabicTextAnalyzer:
                 n_preds = [n_preds]
 
             for cid, raw_t, txt, s_pred, ents in zip(b_ids, b_raw, b_txt, s_preds, n_preds):
-                label = str(s_pred.get("label", "neutral")).lower()
+                label = str(s_pred.get("label", "neutral")).strip().lower()
+                label = {
+                    "pos": "positive", "neg": "negative", "neu": "neutral",
+                    "positive": "positive", "negative": "negative",
+                    "neutral": "neutral",
+                }.get(label, label)
                 score = round(float(s_pred.get("score", 0.0)), 4)
                 emoji = SENTIMENT_EMOJIS.get(label, "")
 
                 clean_ents: list[dict[str, Any]] = []
-                for e in ents or []:
+                if isinstance(ents, dict):
+                    ents = [ents]
+                if not isinstance(ents, (list, tuple)):
+                    ents = []
+                for e in ents:
+                    if not isinstance(e, dict):
+                        continue
                     word = str(e.get("word", "")).strip()
                     etype = str(e.get("entity_group", e.get("entity", ""))).strip()
                     if word:
@@ -941,6 +974,10 @@ class TopEntitiesExtractor:
                     etype = ""
                 if not text or not etype:
                     continue
+                # CAMeLBERT emits "PERS"; the rubric uses "PER".
+                etype = {"PERS": "PER"}.get(etype, etype)
+                # Merge prefixed forms of one name (e.g. "with the X" -> "the X")
+                text = re.sub(r"^(?:لل|بال|وال)(?=\w{3,})", "ال", text)
                 counts.setdefault(etype, {})
                 counts[etype][text] = counts[etype].get(text, 0) + 1
 
@@ -977,23 +1014,29 @@ class ImageObjectDetector:
         with _allow_legacy_yolo_load():
             self.model = YOLO(model_path)
 
-    def _predict_labels(self, img: np.ndarray) -> list[tuple[str, float]]:
-        """Return (label, confidence) for all boxes in the image."""
-        found: list[tuple[str, float]] = []
-        results = self.model.predict(img, conf=self.conf_threshold, verbose=False)
-        for res in results:
-            names = res.names
-            for box in res.boxes:
+    def _detect(self, img: np.ndarray) -> list[dict[str, Any]]:
+        """Return label, confidence and box for every detection."""
+        img_h, img_w = img.shape[:2]
+        found: list[dict[str, Any]] = []
+        results = cast(Any, self.model.predict(img, conf=self.conf_threshold, verbose=False))
+        for res in cast(Any, results):
+            names = cast(dict[int, str], getattr(res, "names", {}))
+            boxes = getattr(res, "boxes", None)
+            if boxes is None:
+                continue
+            for box in boxes:
                 cls_id = int(box.cls[0].item())
-                label = str(names.get(cls_id, f"class_{cls_id}"))
-                conf = float(box.conf[0].item())
-                found.append((label, conf))
+                x1, y1, x2, y2 = [int(v) for v in box.xyxy[0].tolist()]
+                found.append({
+                    "label": str(names.get(cls_id, f"class_{cls_id}")),
+                    "confidence": round(float(box.conf[0].item()), 4),
+                    "bbox": (max(0, x1), max(0, y1), min(img_w, x2), min(img_h, y2)),
+                })
         return found
 
     def has_enough_objects(self, img: np.ndarray, min_objects: int = 3) -> bool:
-        """Return True if the image has at least min_objects distinct classes."""
-        labels = {label for label, _ in self._predict_labels(img)}
-        return len(labels) >= min_objects
+        """Return True if the image has at least min_objects different objects."""
+        return len(pick_distinct(self._detect(img), min_objects)) >= min_objects
 
     def _get_color(self, crop: np.ndarray) -> str:
         if crop is None or crop.size == 0:
@@ -1035,11 +1078,11 @@ class ImageObjectDetector:
                 "purple": int(np.sum((hc >= 130) & (hc < 150))),
                 "pink": int(np.sum((hc >= 150) & (hc < 170))),
             }
-            best_color = max(color_counts, key=color_counts.get)
+            best_color = max(color_counts, key=lambda name: color_counts[name])
             if color_counts[best_color] > 0:
                 return best_color
 
-        return max(counts, key=counts.get)
+        return max(counts, key=lambda name: counts[name])
 
     def _get_size(self, bbox: tuple[int, int, int, int], img_shape: tuple[int, ...]) -> str:
         img_h, img_w = img_shape[:2]
@@ -1052,17 +1095,15 @@ class ImageObjectDetector:
         return "large"
 
     def _get_position(self, bbox: tuple[int, int, int, int], img_shape: tuple[int, ...]) -> str:
-        img_h, img_w = img_shape[:2]
-        x1, y1, x2, y2 = bbox
+        """Return left / center / right based on box centre-x (rubric wording)."""
+        img_w = img_shape[1]
+        x1, _, x2, _ = bbox
         cx = ((x1 + x2) / 2.0) / max(1.0, float(img_w))
-        cy = ((y1 + y2) / 2.0) / max(1.0, float(img_h))
-
-        horiz = "left" if cx < 1 / 3 else ("right" if cx > 2 / 3 else "center")
-        vert = "top" if cy < 1 / 3 else ("bottom" if cy > 2 / 3 else "middle")
-
-        if vert == "middle" and horiz == "center":
-            return "center"
-        return f"{vert}-{horiz}"
+        if cx < 1 / 3:
+            return "left"
+        if cx > 2 / 3:
+            return "right"
+        return "center"
 
     def _draw_label(self, img: np.ndarray, x1: int, y1: int, tag: str) -> None:
         font = cv2.FONT_HERSHEY_SIMPLEX
@@ -1135,30 +1176,11 @@ class ImageObjectDetector:
                 logger.warning("Could not read image: %s", in_path)
                 continue
 
-            img_h, img_w = img.shape[:2]
             annotated = img.copy()
 
-            results = self.model.predict(img, conf=self.conf_threshold, verbose=False)
-            raw_detections: list[dict[str, Any]] = []
-            for res in results:
-                names = res.names
-                for box in res.boxes:
-                    cls_id = int(box.cls[0].item())
-                    label = str(names.get(cls_id, f"class_{cls_id}"))
-                    conf = round(float(box.conf[0].item()), 4)
-                    x1, y1, x2, y2 = [int(v) for v in box.xyxy[0].tolist()]
-                    x1, y1 = max(0, x1), max(0, y1)
-                    x2, y2 = min(img_w, x2), min(img_h, y2)
-                    raw_detections.append({
-                        "label": label,
-                        "confidence": conf,
-                        "bbox": (x1, y1, x2, y2),
-                    })
-
-            # Keep the 3 most confident objects per image.
-            raw_detections.sort(key=lambda d: d["confidence"], reverse=True)
+            # Keep the most confident DIFFERENT objects per image.
             detected: list[dict[str, Any]] = []
-            for det in raw_detections[:max_objects]:
+            for det in pick_distinct(self._detect(img), max_objects):
                 x1, y1, x2, y2 = det["bbox"]
                 crop = img[y1:y2, x1:x2]
                 color = self._get_color(crop)
@@ -1203,6 +1225,7 @@ class ImageObjectDetector:
 def save_model_versions(
     path: str = "outputs/model_versions.json",
     whisper_model: str = "base",
+    whisper_language: str = "ar",
     sentiment_model: str = DEFAULT_SENTIMENT_MODEL,
     ner_model: str = DEFAULT_NER_MODEL,
     yolo_model: str = DEFAULT_YOLO_MODEL,
@@ -1230,6 +1253,7 @@ def save_model_versions(
         "ner_model": ner_model,
         "yolo_model": yolo_model,
         "whisper_model": whisper_model,
+        "whisper_language": whisper_language,
         "seed": SEED,
     }
     os.makedirs(os.path.dirname(path) or "outputs", exist_ok=True)

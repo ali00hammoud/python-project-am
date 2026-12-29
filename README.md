@@ -48,14 +48,14 @@ Never commit `.env`. It is ignored by git. `.env.example` has no real token.
 1. **Comments** (`DataScraper.scrape`): Apify `apify/facebook-comments-scraper`.
    - Saves `data/comments_raw.csv` and `data/comments.csv`.
    - `post_id` comes from the post URL field Apify returns (`facebookUrl` / `postUrl` / `inputUrl`) because the actor has no `postId`.
-2. **Speech** (`SpeechTranscriber`): Apify video actor gets audio links, downloads audio into `data/audio/`, converts it to 16 kHz mono WAV, and transcribes it with `openai-whisper` (model size `base`, `language="ar"`).
+2. **Speech** (`SpeechTranscriber`): Apify video actor gets audio links, downloads audio into `data/audio/`, converts it to 16 kHz mono WAV, and transcribes it with `openai-whisper` (model size `small`, `language="ar"`).
    - Outputs: `outputs/transcripts/<track_id>.txt` and `outputs/transcripts.csv` with columns `track_id, duration_s, detected_language, model_size, processing_time_s`.
    - Only tracks between 30 s and 300 s are transcribed.
 3. **Arabic text** (`ArabicTextAnalyzer`): CAMeLBERT sentiment and NER with `aggregation_strategy="first"`.
    - Outputs: `outputs/text_results.csv` (entities stored as a JSON list) and `outputs/sentiment_distribution.png`.
-4. **Top entities** (`TopEntitiesExtractor`): the 10 most frequent entities per type (PER, LOC, ORG, and other types found).
+4. **Top entities** (`TopEntitiesExtractor`): the 10 most frequent entities per type (PERS, LOC, ORG, and other types found).
    - Output: `outputs/top_entities.json`.
-5. **Images** (`DataScraper.scrape_media` + `ImageObjectDetector`): Apify `apify/facebook-posts-scraper` downloads candidate images. YOLO checks each image and keeps only images with at least 3 distinct objects. Other images are rejected and replaced. The 3 most confident objects per image are saved with color, size, and position.
+5. **Images** (`DataScraper.scrape_media` + `ImageObjectDetector`): Apify `apify/facebook-posts-scraper` downloads candidate images. YOLO checks each image and keeps only images with at least 3 distinct objects. Other images are rejected and replaced. The 3 most confident different objects per image are saved with color, size, and position.
    - Outputs: `data/images/`, `outputs/image_objects.json`, `outputs/annotated/`.
 6. **Model versions**: `outputs/model_versions.json` records library and model versions, plus the fixed random seed.
 

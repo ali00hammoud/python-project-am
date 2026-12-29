@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from models import configure_logging, run_pipeline, set_seed
 
 # 1. Paste your Facebook post URL(s) here (comments)
-URLS = [
+URLS: list[str] = [
     "https://www.facebook.com/share/p/1A6aQqvuvs/",
 ]
 
@@ -44,7 +44,7 @@ IMAGE_URLS: list[str] = [
 MAX_COMMENTS = 600
 MAX_IMAGES = 10
 MIN_OBJECTS = 3
-WHISPER_MODEL = "base"
+WHISPER_MODEL = "small"
 SCRAPE_NEW_DATA = False  # Set to True to download new data (uses Apify credits)
 DOWNLOAD_AUDIO = True    # Used only when SCRAPE_NEW_DATA is True
 
